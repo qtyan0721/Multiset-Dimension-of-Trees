@@ -1,0 +1,23 @@
+'TreeBinary.carry' depends on axioms: [propext]
+'TreeBinary.tail_power' depends on axioms: [propext, Quot.sound]
+'TreeBinary.sum_tail' depends on axioms: [propext]
+'TreeBinary.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBinary.off_path' depends on axioms: [propext, Quot.sound]
+'TreeBinary.on_path' depends on axioms: [propext, Quot.sound]
+'TreeBinary.Centre.next_digit' depends on axioms: [propext, Quot.sound]
+'TreeBinary.Centre.shift' depends on axioms: [propext, Quot.sound]
+'TreeBinary.Centre.slope' depends on axioms: [propext, Quot.sound]
+'TreeBinary.Centre.pigeon' depends on axioms: [propext, Quot.sound]
+'TreeBinary.Centre.disjoint' does not depend on any axioms
+'TreeBinary.Centre.orient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBinary.Centre.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBinary.Centre.obstruction' does not depend on any axioms
+'TreeBinary.Perfect.zero' does not depend on any axioms
+'TreeBinary.Perfect.profile' depends on axioms: [propext, Quot.sound]
+'TreeBinary.Perfect.same' depends on axioms: [propext, Quot.sound]
+'TreeBinary.Perfect.impossible' depends on axioms: [propext, Quot.sound]
+'TreeBinary.Arms.spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeBinary.Arms.self_nearer' depends on axioms: [propext, Quot.sound]
+'TreeBinary.Arms.pow_bound' depends on axioms: [propext, Quot.sound]
+'TreeBinary.Arms.budget' depends on axioms: [propext, Quot.sound]
+'TreeBinary.Centre.coincident' depends on axioms: [propext, Classical.choice, Quot.sound]

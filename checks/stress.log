@@ -1,0 +1,3 @@
+perfect and repeated 846 Counter()
+also equal height and final count 3346 Counter({'epsilon mismatch': 99, 'double': 99})
+also random 3996 Counter({'epsilon mismatch': 164, 'double': 151, 'one apart': 13})

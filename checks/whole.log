@@ -1,0 +1,19 @@
+unrooted through 2 2 infinite 0 {}
+unrooted through 3 3 infinite 0 {}
+unrooted through 4 5 infinite 1 {}
+unrooted through 5 7 infinite 1 {}
+unrooted through 6 11 infinite 1 {}
+unrooted through 7 17 infinite 1 {}
+unrooted through 8 28 infinite 1 {}
+unrooted through 9 46 infinite 1 {}
+unrooted through 10 83 infinite 2 {}
+unrooted through 11 149 infinite 2 {}
+unrooted through 12 284 infinite 2 {}
+unrooted through 13 549 infinite 2 {}
+unrooted through 14 1101 infinite 2 {}
+unrooted through 15 2233 infinite 2 {}
+unrooted through 16 4643 infinite 2 {}
+unrooted through 17 9741 infinite 2 {}
+unrooted through 18 20761 infinite 2 {'epsilon mismatch': 3, 'double': 3}
+unrooted through 19 44607 infinite 2 {'epsilon mismatch': 13, 'double': 13}
+unrooted through 20 96840 infinite 2 {'epsilon mismatch': 32, 'double': 32}

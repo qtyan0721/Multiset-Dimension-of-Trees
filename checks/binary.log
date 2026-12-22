@@ -1,0 +1,18 @@
+rooted through 1 1 all free assignments through 1 2 {}
+rooted through 2 2 all free assignments through 2 6 {}
+rooted through 3 4 all free assignments through 3 16 {}
+rooted through 4 7 all free assignments through 4 44 {}
+rooted through 5 13 all free assignments through 5 132 {}
+rooted through 6 24 all free assignments through 6 428 {}
+rooted through 7 47 all free assignments through 7 1518 {}
+rooted through 8 93 all free assignments through 8 5634 {}
+rooted through 9 191 all free assignments through 9 21738 {}
+rooted through 10 398 all free assignments through 9 21738 {}
+rooted through 11 849 all free assignments through 9 21738 {}
+rooted through 12 1832 all free assignments through 9 21738 {}
+rooted through 13 4011 all free assignments through 9 21738 {}
+rooted through 14 8861 all free assignments through 9 21738 {}
+rooted through 15 19766 all free assignments through 9 21738 {}
+rooted through 16 44397 all free assignments through 9 21738 {}
+rooted through 17 100408 all free assignments through 9 21738 {}
+rooted through 18 228320 all free assignments through 9 21738 {'epsilon mismatch': 3, 'double': 3}

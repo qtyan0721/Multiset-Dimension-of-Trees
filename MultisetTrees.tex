@@ -1,0 +1,566 @@
+% English research preprint v1. Compile twice with pdfLaTeX.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=24mm,headheight=14pt,headsep=10mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,mathpazo}
+\usepackage[scaled=.90]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype,booktabs,enumitem,fancyhdr,tikz,titlesec}
+\usetikzlibrary{calc}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{162D42}
+\definecolor{sea}{HTML}{006B66}
+\definecolor{gilt}{HTML}{BA561E}
+\definecolor{fade}{HTML}{506276}
+\definecolor{pale}{HTML}{EAF4F2}
+\hypersetup{pdftitle={Multiset dimension of subcubic trees and trees with perfect binary ends},
+ pdfauthor={qtyan0721},pdfsubject={Graph theory, multiset dimension and diameter},
+ linkcolor=sea,citecolor=sea,urlcolor=sea}
+\newcommand{\repo}{https://github.com/qtyan0721/Multiset-Dimension-of-Trees}
+\newcommand{\smhead}[1]{{\small\sffamily\bfseries\color{sea}#1}}
+\newcommand{\run}[1]{\par\smallskip\noindent{\sffamily\bfseries\color{ink}#1.}\enspace}
+\newcommand{\md}{\operatorname{md}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Fp}{\mathbb F_2}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathcal T}
+\newcommand{\slots}{\mathcal S}
+\newcommand{\id}[1]{\textsf{\textbf{#1}}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\titleformat{\section}{\color{ink}\sffamily\bfseries\Large}{\textcolor{sea}{\thesection}}{.65em}{}
+\titleformat{\subsection}{\color{ink}\sffamily\bfseries\large}{\textcolor{sea}{\thesubsection}}{.55em}{}
+\titlespacing*{\section}{0pt}{9pt}{7pt}
+\titlespacing*{\subsection}{0pt}{8pt}{4pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}MULTISET DIMENSION OF TREES}
+\fancyhead[R]{\small\sffamily\color{sea}\nouppercase{\rightmark}}
+\renewcommand{\sectionmark}[1]{\markright{#1}}
+\fancyfoot[L]{\sffamily\footnotesize\color{fade}qtyan0721\quad / \quad Research preprint\quad / \quad v1}
+\fancyfoot[R]{\sffamily\bfseries\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\newtheoremstyle{leaf}{6pt}{6pt}{\normalfont}{}{\bfseries\sffamily\color{sea}}{.}{.55em}{}
+\theoremstyle{leaf}
+\newtheorem{result}{Theorem}
+\renewcommand{\theresult}{\Alph{result}}
+\newtheorem{lemma}{Lemma}
+\newtheorem{prop}{Proposition}
+\setlist{leftmargin=1.65em,itemsep=2pt,parsep=1pt,topsep=4pt}
+\setlength{\parindent}{1.2em}\setlength{\parskip}{2.3pt plus 0.5pt}
+\setlength{\emergencystretch}{1em}
+\linespread{1.085}\raggedbottom
+\begin{document}
+\thispagestyle{first}
+\noindent\smhead{GRAPH THEORY\quad / \quad RESEARCH PREPRINT}\hfill
+{\small\sffamily\color{fade}22 December 2026\quad\textbar\quad Version 1}\par
+\vspace{2pt}\noindent{\color{sea}\rule{\linewidth}{1.2pt}}\par\vspace{10pt}
+\noindent{\fontsize{24}{28}\selectfont\bfseries\color{ink}
+Multiset dimension of subcubic trees\\[2pt]
+and trees with perfect binary ends\par}
+\vspace{6pt}
+\noindent{\large\href{https://github.com/qtyan0721}{qtyan0721}}\quad
+{\small\sffamily\color{fade}AI-assisted research with OpenAI Codex}\par
+\vspace{8pt}
+\noindent\smhead{ABSTRACT}\par
+\noindent
+A vertex records its distances to a set of landmarks, keeping repetitions and forgetting the labels.
+We characterize the trees of maximum degree at most three for which these records can distinguish every vertex. The only obstructions consist of three identical perfect binary branches at a common centre. For every other subcubic tree we construct a resolving set of size at most $n-\diam(T)+1$, proving the diameter bound conjectured by Hafidh et al.\ in this class. The construction keeps some marking decisions free and controls the remaining distance contributions by powers of two. We also give exact formulas for two families of unbounded degree, including trees with an irregular upper part and sufficiently long terminal paths.
+\par\medskip
+\noindent\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[line cap=round,line join=round]
+\tikzset{edge/.style={draw=ink!75,line width=.85pt},o/.style={circle,draw=ink,fill=white,inner sep=1.9pt,line width=.75pt},
+c/.style={circle,draw=sea,fill=sea,inner sep=2.55pt},leaf/.style={circle,draw=gilt,fill=gilt,inner sep=1.55pt}}
+\foreach \r/\dx/\N in {1/0/4,2/4.65/10,3/10.1/22}{
+\begin{scope}[shift={(\dx,0)}]
+\foreach \a in {90,210,330}{
+\coordinate (u) at (\a:0.82);
+\draw[edge] (0,0)--(u);
+\ifnum\r>1
+\foreach \b in {-33,33}{
+\coordinate (v) at ($(u)+(\a+\b:0.71)$);
+\draw[edge] (u)--(v);
+\ifnum\r>2
+\foreach \g in {-31,31}{
+\coordinate (w) at ($(v)+(\a+\b+\g:0.56)$);
+\draw[edge] (v)--(w);\node[leaf] at (w) {};
+}
+\node[o] at (v) {};
+\else\node[leaf] at (v) {};\fi
+}
+\node[o] at (u) {};
+\else\node[leaf] at (u) {};\fi
+}
+\node[c] at (0,0) {};
+\node[font=\sffamily\small,text=ink] at (0,-2.04) {$S_{\r}$\quad \N\ vertices};
+\end{scope}}
+\end{tikzpicture}\par
+\small\raggedright\textbf{Figure 1.} The first three obstructions. The centre is teal and the leaves are orange. The colours indicate vertex roles.
+\end{minipage}\par\medskip
+\noindent\smhead{MAIN RESULT}\par
+\noindent
+Write $S_r$ for the tree obtained by joining a new vertex by an edge to the root of each of three disjoint perfect binary trees of height $r-1$, where $r\ge1$.
+\begin{result}\label{main}
+Let $T$ be an $n$-vertex tree of maximum degree at most three. Then
+\[
+ \md(T)=\infty\iff T\cong S_r\text{ for some }r\ge1.
+\]
+In all other cases $\md(T)\le n-\diam(T)+1$. Equality occurs for arbitrarily large orders.
+\end{result}
+\run{Beyond degree three}
+Sections~8 and 9 determine exact dimensions for trees with perfect binary ends. With $A$ sufficiently long arms at $P$ supports and end height $h$, the minimum is $A2^h-P$. The upper tree may have unequal branching numbers.\par\medskip
+\noindent{\small\color{fade}\textit{Status.} This manuscript awaits independent review. The proofs are mathematical arguments. The accompanying Lean file verifies selected lemmas. The unrestricted conjecture remains open in this work.}
+\newpage
+\section{Distances and branches}
+All trees are finite and nonempty. We measure distances, heights and diameters in edges. For $W\subseteq V(T)$ write
+\[
+ P_x(z)=\sum_{w\in W}z^{\operatorname{dist}(x,w)} .
+\]
+The coefficient of $z^i$ counts marks at distance $i$ from $x$, including $i=0$. The set $W$ is \emph{multiset resolving} when the $P_x$ are pairwise distinct. Its minimum size is the multiset dimension $\md(T)$, with value $\infty$ if no such set exists.
+
+Simanjuntak, Siagian and Vetrik studied this invariant in \cite{SSV}. Hafidh et al.\ \cite[Conjecture 2]{H} asked whether every tree of finite multiset dimension satisfies
+\begin{equation}\label{target}
+  \md(T)\le n-\diam(T)+1 .
+\end{equation}
+They proved the bound $n-2$ for diameter at least two and treated caterpillars and lobsters. Recent collaborative notes \cite{notes} use centres, counts on the two outer layers and distance polynomials. In particular, a recursive subcubic class admits a bound by the number of leaves. Our argument allows unrestricted repetitions of equal-height binary branches. We prove \eqref{target} without claiming the stronger leaf bound for the entire class.
+
+\subsection{An exact test at a fork}
+In a rooted tree, say a marking \emph{separates levels} if any two distinct vertices at the same depth have different records. Write $d_u$ for the depth of $u$ and $M_j(u)$ for the number of marks of absolute depth $j$ in the subtree rooted at $u$, including $u$. Use zero for missing layers. Marks outside a subtree have the same distance to any two of its vertices at equal depth.
+\begin{lemma}\label{test}
+Let $x_1,\ldots,x_t$ and $y_1,\ldots,y_t$ start in different child directions from a vertex $v$, each continuing downwards for $t$ edges in total. The endpoints have identical records if and only if, for every $j\in\Z$,
+\begin{equation}\label{path}
+ R_j(x):=\sum_{e=0}^{t-1} M_{j+2e}(x_{e+1})=
+ \sum_{e=0}^{t-1} M_{j+2e}(y_{e+1})=:R_j(y).
+\end{equation}
+\end{lemma}
+\begin{proof}
+A mark at depth $k$ in the $x_1$ direction shares some $c\ge1$ initial edges with the path to $x_t$, counted from $v$. Its contribution to $P_{x_t}-P_{y_t}$ is
+\[
+ z^{t-d_v+k-2c}-z^{t-d_v+k}
+ =z^{t-d_v-2}(1-z^2)\sum_{e=0}^{c-1}z^{k-2e}.
+\]
+The other direction contributes with the opposite sign. All remaining marks cancel. Divide out the common factor in $\Z[z,z^{-1}]$ and compare coefficients.
+\end{proof}
+\run{The obstruction}
+In a perfect binary subtree every sibling pair must contain exactly one mark. Prove this upwards. The assertion holds for leaf pairs. Once it holds strictly below a pair, their deeper layer counts agree, so equal root bits would violate \eqref{path} at $t=1$. Thus exactly $2^{i-1}$ vertices at each relative depth $i\ge1$ are marked. In $S_r$ at least two branch roots have the same bit. Their full layer counts coincide, proving impossibility.
+
+\newpage
+\section{A construction for rooted binary trees}
+A binary tree may have vertices with one child. A perfect binary tree has two children at every internal vertex and all leaves at the same depth. A \emph{chain} has no fork. Call a position \emph{free} if the construction leaves its bit undecided. The default marking sets every free bit to zero. Claims about free bits apply to all simultaneous choices.
+\begin{lemma}[Binary construction]\label{binary}
+In a binary subtree rooted at $u$, let $H$ be its largest absolute depth, $h=H-d_u$ its height and $N$ its order. There is a marking with a set of free positions and an integer $f_u$ satisfying the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Every completion separates levels. The depths of the free positions are exactly $d_u,\ldots,f_u$, with $d_u\le f_u\le H$.
+\item For $j>f_u$ one has $2^{j-f_u-1}\mid M_j(u)$. Each child $w$ has $f_w\le f_u+1$.
+\item $f_u=d_u$ exactly for perfect trees. If $f_u=d_u+1$ then $M_{f_u+1}(u)\le2$.
+\item On a chain the default set is empty. Otherwise $f_u<H$, there is a fixed mark at depth $H$ and the default set has size at most $N-h-1$.
+\end{enumerate}
+\end{lemma}
+\noindent
+We prove the lemma by simultaneous induction. We retain each $f_w$ as computed, even when its ancestors later assign some of its free positions. Counts at depths $j>f_w$ never change. At a leaf leave the root free. With one child inherit the child's construction and threshold, making the new root free as well.
+
+\subsection{When to leave a level free}
+Suppose $u$ has two children $A,B$. Set $F=\max(f_A,f_B)$. For $C$ equal to $A$ or $B$ and $w$ lying $e$ edges below $C$, we have $f_w\le F+e$. Thus
+\begin{equation}\label{v}
+  2^{j-F+e-1}\mid M_{j+2e}(w) \qquad (j+e>F).
+\end{equation}
+For $j>F$ all the terms of \eqref{path} after the first are multiples of $2^{j-F}$. For $j\ge H-1$ they vanish. Keep every free position and put $f_u=F$ if, for any $j>F$,
+\begin{equation}\label{skip}
+ M_j(A)\not\equiv M_j(B)\pmod {2^{j-F}}
+ \quad\text{or}\quad
+ \big(j\ge H-1\text{ and }M_j(A)\ne M_j(B)\big).
+\end{equation}
+In this case \eqref{path} already excludes every crossing pair. The sum of the two counts inherits the required divisibility.
+
+Otherwise \emph{close} level $F$, assigning all its free positions and putting $f_u=F-1$. Retain every free position strictly above it, that is, of smaller depth. The new root is free in both cases. For $j>F$, each count is a multiple of $2^{j-F-1}$ and their difference is a multiple of $2^{j-F}$. Their sum is therefore a multiple of $2^{j-F}$. At $j=F$ the required divisor is one. This proves the divisibility for the smaller threshold and explains why descending one level is possible.
+\newpage
+\section{Closing a level}
+\subsection{The one-step correction}
+For either child $C$ define $\eps_C$ as the parity of $M_{F+2}(X)$ for a child $X$ of $C$. This is independent of $X$ since $M_{F+2}(C)$ is even. It is zero for a unary vertex, for a leaf by convention, and whenever $f_C<F$. For a crossing pair with $t\ge2$, equation \eqref{v} makes every term with $e\ge2$ even at $j=F$. It suffices to impose
+\begin{equation}\label{bit}
+ M_F(A)+\eps_A\not\equiv M_F(B)+\eps_B\pmod 2 .
+\end{equation}
+For $t=1$ there is no correction. If the two profiles agree at \emph{every} $j>F$, we also require unequal counts at $F$.
+
+Usually one free position suffices to fix parity, and at least one exists. The only extra requirement arises when all deeper counts agree and the corrections differ. We must then make the difference at $F$ a \emph{nonzero even integer}. The following argument gives enough choices.
+
+\subsection{Where the extra positions come from}
+Suppose $\eps_A=1$, $\eps_B=0$ and the deeper counts agree. Write $d=d_A=d_B$. Then $A$ has two children $X,Y$, both with odd counts at $F+2$. By divisibility and the threshold inequalities,
+\[
+ f_A=F,\qquad f_X=f_Y=F+1.
+\]
+In particular $A$ closed level $F+1$. If $F=d$, both branches would be perfect by induction. Equality of deeper counts forces equal heights, hence equal corrections. Thus $F>d$ and both $X,Y$ pass a free position at $F$ to $A$.
+
+If $B$ has no free position there, then $f_B<F$. We claim that $A$ then has at least three such positions.
+\begin{itemize}
+\item If $F=d+1$, then $B$ is perfect and $M_{F+2}(B)$ is zero or four. Both $X,Y$ have threshold one above their depth. By part (iii) for these smaller trees, their odd counts at $F+2$ are each one. The sum two is impossible.
+\item If $F\ge d+2$, then $M_{F+1}(A)=M_{F+1}(B)$ is even. At the closing step of $A$, condition \eqref{bit} therefore required different corrections for $X,Y$. Say $X$ had correction one. Its two children have threshold $F+2$ and depth $d+2\le F$. Both pass free positions at $F$ through $X$ and $A$, and $Y$ supplies a third.
+\end{itemize}
+
+\run{Assignment rule}
+Start with all new free bits zero. If the difference is zero add two marks on the same side. For an absolute difference of one, add one to the larger side if possible, otherwise three to the smaller side. For an absolute difference of at least two use at most one bit to make it even. This rule applies only in the exceptional case above. In all other cases use the minimum of zero or one new mark needed for \eqref{bit}. Fix unused bits at level $F$ to zero. Assigning free positions at smaller depths now preserves separation.
+\newpage
+\section{Cost and the role of the centre}
+\subsection{Completing the binary induction}
+For a fork, the new threshold equals $d_u$ only if both child thresholds are minimal and we close the level. By induction the children are perfect. Different heights would have triggered \eqref{skip} at the deepest layer. Conversely two equal perfect children close the level and exactly one child root is marked.
+
+When $f_u=d_u+1$, consider the count at $d_u+2$. A unary root has a perfect child, giving at most one. At a fork which did not close this level, both children are perfect and each contributes at most one. If the level was closed, at least one child had all positions directly below it free. Indeed only that child could have fixed any of its immediate children's bits, which would have made its threshold minimal. The other child either also had all these bits free or was perfect. The initial count is zero or one. From zero the rule adds at most two. From one it could add three only in the exceptional case with a perfect opposite branch and $F=d+1$, excluded in Section~3.2. This proves (iii).
+
+A chain leaves every position free. If a fork has no fixed deepest mark inherited from its children, every child reaching $H$ is a chain. Thus $F=H$, the level is closed and one deepest mark is placed. A unary root inherits any fixed deepest mark. This proves the assertion about depth.
+
+Let $I$ count internal vertices, $B$ binary forks and $E$ forks adding at least two marks. The default cost is at most $B+2E$ and $N=1+B+I$. At every fork counted by $E$, both child subtrees have marks at $F+2$ and hence height at least two. Inductively
+\[
+                         I-2E\ge h.
+\]
+A longest child subtree contributes at least $h-1$ and the root adds one. At a costly fork the other child contributes at least two, paying the subtraction of two. The leaf case is immediate. Thus $B+2E\le N-h-1$, proving Lemma~\ref{binary}.\hfill$\square$
+
+\subsection{Recovering depth}
+For diameter $2r$ root the tree at its centre. For diameter $2r+1$ remove the central edge and root each half at its endpoint. In the first case put marks at depth $r$ in at least two different directions. In the second put one or more at depth $r$ in each half. The maximum recorded distance at depth $d$ is respectively
+\[
+                       d+r\qquad\text{or}\qquad d+r+1 .
+\]
+An opposite mark attains the triangle inequality bound. For equal depths in different halves the two vertices are an odd distance apart. By bipartiteness, their distances to every mark have opposite parity. An odd number of marks separates them. We can ensure this by marking one free central vertex if necessary. This preserves all within-half comparisons at equal depth.
+
+The main remaining issue is a single centre with three equally tall branches. A binary comparison suffices when the final layer separates one branch from the other two. A three-way tie requires a further argument.
+
+\newpage
+\section{Three branches at a centre}
+\begin{lemma}[Three branches]\label{three}
+Let the centre be at depth zero. Suppose three non-chain binary branches reach depth $r$ and have equal final counts in the default construction. Unless all three are perfect, we can separate levels using at most $r+2$ additional marks, without changing the final counts or marking the centre.
+\end{lemma}
+\noindent
+All changes in this lemma are measured from the three separate default sets. Each has size at most $N_i-r$, where $N_i$ is the order of that branch. Since $n=1+\sum_i N_i$, the extra allowance is precisely what \eqref{target} permits.
+
+\run{Two branches}
+We may join two branches by applying the fork operation at the centre. This costs at most three. If the larger threshold is at least two, their root bits remain free and the two count sequences at depths $j\ge2$ are different, by the length-one test. If both are perfect we distinguish their roots by a bit. When only separation and preservation of the final counts are needed, two extra marks always suffice. In a three-mark step keep just one of the three and mark one branch root. This preserves \eqref{bit} and settles $t=1$.
+
+\run{Deep tests}
+Let $F$ be the largest branch threshold. By Lemma~\ref{binary}, $2\le F\le r-1$. Compare all three lists of $M_j\bmod 2^{j-F}$ for $j>F$, including also the exact counts for $j\in\{r-1,r\}$ with $j>F$. Different lists force separation by \eqref{skip}. If the lists are not all equal, join only a tied pair, if present. This preserves the lists. Hence we may assume common parity at $F+1$ and equal counts modulo four at $F+2$.
+
+For a branch $C$ and any child $X$ of its root put
+\begin{equation}\label{K}
+ K_C=M_{F+1}(C)+M_{F+3}(X)\pmod4 .
+\end{equation}
+The second term is even and its sum over the children is divisible by four, so the residue is independent of $X$. By \eqref{v}, $R_{F+1}\equiv K_C\pmod4$ for all $t\ge2$. If the three values differ in any way, isolate a branch whose value occurs once and join the other two. This keeps all $K$ values. For $t=1$ the isolated branch can agree at depths $j\ge2$ with at most one of the others, unless both others are perfect. In the first case choose its root bit accordingly. In the second case it has threshold at least two, so choose its layer-two count different from one. The total extra cost is at most four.
+
+\smallskip
+\noindent
+It remains to treat common $K$. We give the cases in the order below. A \emph{slot} means a free position in the separate default construction.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+$M_{F+1}$ & Further condition & Separating data\\
+\midrule
+Even & Closure at $F+1$ & Change $K$ by two\\
+Even & No such closure at threshold $F$ & Two parity bits\\
+Odd & Two branches have a single slot at $F$ & Layers $F,F-2$ or root bits\\
+Odd & At least two have multiple slots at $F$ & Two residues and short tests\\
+\bottomrule
+\end{tabular}
+\end{center}
+\newpage
+\subsection{Even count at level \texorpdfstring{$F+1$}{F+1}}
+\run{Changing one residue}
+Suppose some branch $A$ with $f_A=F$ closed level $F+1$ at its root. Call its children $X,Y$. Since the total at that level is even, \eqref{bit} at that step used opposite corrections. Say $X$ had correction one. Its two children both have threshold $F+2$, so $X$ supplied at least two slots at depth $F+1$ just before closure.
+
+We can change $M_{F+1}(A)$ by two. If the original step added two or three marks, remove two. If it added none, add two. If it added one, we need three slots in total. This holds if $Y$ supplies any. Otherwise $f_Y<F+1$ and $M_{F+2}(Y)$ is even. Since closure occurred, so is $M_{F+2}(X)$. For $F\ge3$ we can now apply the three-slot argument of Section~3.2. At the closure within $X$ one child had correction one. Its children, at depth four, each supply a slot at $F+1$, and the other child of $X$ supplies a third. For $F=2$, $Y$ must be perfect, giving $M_5(Y)\in\{0,4\}$. The two children of $X$ have depth three and threshold four. Their odd counts at depth five are both one by Lemma~\ref{binary}(iii). Thus $M_5(X)=2$, contradicting closure at depth three by \eqref{skip}.
+
+This change preserves the internal tests for $X,Y$ and the parity comparison between them for paths of length at least two. Repair a collision of their roots by marking $X$ itself if needed. This is at depth two, so $K_A$ has changed by exactly two modulo four. Join the other two branches and use the root bit of $A$ as before if their deeper sequences differ. The correction one above requires $r\ge F+3$, so the cost is at most $2+1+3+1=7\le r+2$.
+
+If the other two branches are both perfect, use a simpler construction from the default sets. Give their roots opposite bits. They have common $R_F$ parity for $t\ge2$. Set the parity on $A$ opposite to this by a slot at $F$. For $F\ge3$ leave depth two of $A$ empty, different from the perfect count one. For $F=2$, correction one on $A$ would imply $M_4(A)=2$ by the shallow count bound just used, incompatible modulo four with a perfect branch. Thus the correction is zero and the actual layer-two counts differ.
+
+\run{No closure by a branch of threshold $F$}
+Now all children of all three roots have threshold at most $F$. For $t\ge2$, \eqref{v} applied starting at a child gives
+\begin{equation}\label{two}
+ (R_F,R_{F-1})\equiv (M_F(C),\,M_{F-1}(C)+M_{F+1}(X))\pmod2 .
+\end{equation}
+The parity of $M_{F+1}(X)$ is independent of $X$. Each branch with $f=F$ controls both bits. With at least two such branches, give them the first bit opposite to the third and use their second bits to distinguish them. With just one, if the other two differ in the first bit, match one and differ in the second bit. If they agree in the first bit, join them at a lower threshold and put the flexible branch in the other class.
+
+There is at most one pair left for $t=1$. For $F\ge3$ use one root bit. For $F=2$ all children are perfect and $r\ge3$. Even $M_3$ forces two children contributing one each. The second bit in \eqref{two} is just the flipped root bit, so this case also works. The cost is at most five.
+\newpage
+\subsection{Odd count and two branches with a single slot}
+Odd $M_{F+1}$ forces all three thresholds to be $F$. For $t\ge2$, the first bit in a branch $C$ is
+\[
+                  p_C=R_F\bmod2=(M_F(C)+\eps_C)\bmod2 .
+\]
+We give two branches the same bit and put the remaining branch in the opposite class.
+
+Suppose two branches each have exactly one slot at $F$. Choose these two and set their bits to zero. Both corrections vanish, since correction one supplies two slots by Section~3.2. We first treat $F\ge3$. For either of the chosen branches,
+\begin{equation}\label{narrow}
+ R_{F-2}\equiv M_{F-2}(C)+M_F(X)\pmod2
+ \quad(t\ge2,\ X=x_2).
+\end{equation}
+The second term has parity independent of $X$ because $M_F(C)$ is even. We justify the vanishing of each further term.
+
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item At depth two exactly one child of $C$ has threshold at least $F$. Each such child passes a slot at $F$, and every slot must come from one. The same argument applies below that child through depth $F$, whenever its threshold is at least $F$. No intermediate vertex of threshold at least $F$ closes level $F$.
+\item For $e=2$ let $Y=x_3$. If $f_X<F$, then $f_Y\le F$ and $M_{F+2}(Y)$ is even. Otherwise at most one child of $X$ can have threshold at least $F$. The sum $M_{F+2}(X)$ is even by the vanishing correction, so every summand is even.
+\item For $e=3$ an odd $M_{F+4}(x_4)$ would require the successive thresholds $F+1,F+2,F+3$ at depths two, three, four. For $F\ge4$ at most one child of $Y$ can have such a high threshold, while $M_{F+4}(Y)$ is even. For $F=3$, two children of $X$ would both supply a slot at their own depth three. A single child must have the same threshold as $X$, another contradiction.
+\item For $e\ge4$ use \eqref{v} directly.
+\end{enumerate}
+
+Use the free parity at $F-2$ to distinguish the two branches in \eqref{narrow}. For $F\ne4$ also give them counts zero and one at depth two. For $F=4$ the two choices concern the same layer, as detailed below. These distinct counts handle $t=1$, leaving at most one comparison for the third root bit.
+
+\run{Coincident layers}
+For $F=4$ choose the two depth-two counts with the parity difference required by \eqref{narrow}. If this difference is odd, take zero and one. If it is even, take zero and two whenever a branch has two children. If both are unary, $M_F(X)=M_F(C)$ is even on each side, so the required difference is odd. Thus the chosen counts can always differ. The first two branches use at most two slots at $F$ and at most two further marks in total. The third uses at most two. This fits $r+2$ since $r\ge4$.
+
+For $F=2$ the selected branches are unary. Leave both second layers empty. The term $M_3(X)$ is odd and the later terms in $R_1$ are even because $f_X=2$. Opposite root bits work for every length. Put one mark at depth two of the remaining branch if its correction is zero, two if it is one. The cost is at most three.
+
+\newpage
+\subsection{Odd count and multiple slots}
+Assume at least two branches have two or more slots at $F$. If $r=F+1$, choose three distinct counts at $F$. Start with the branch having fewest slots. The second has at least two choices and the last at least three. At most three extra marks suffice and $R_F=M_F$. Henceforth $r\ge F+2$.
+
+\run{Long paths}
+For $t\ge3$ write $X=x_2$, $Y=x_3$. Equation \eqref{v} gives two bits in $\Fp$.
+\begin{equation}\label{line}
+\begin{aligned}
+ L&=R_{F-1}\bmod2=(M_{F-1}(C)+M_{F+1}(X)+M_{F+3}(Y))\bmod2,\\
+ Q&=\lfloor R_F/2\rfloor\bmod2\\
+  &=\left\lfloor\big(M_F(C)+M_{F+2}(X)+M_{F+4}(Y)\big)/2\right\rfloor\bmod2.
+\end{aligned}
+\end{equation}
+For fixed $X$, the parity of $M_{F+3}(Y)$ is fixed because the total at $X$ is even. Likewise $M_{F+4}(Y)$ is fixed modulo four since each summand is even and their sum is divisible by four. If $X$ has no child, assign both missing terms zero to include a formal extra test.
+
+In fact the parity of $M_{F+3}(Y)$ is independent of $X$. If all $f_X\le F$ it is zero. Otherwise $C$ closed level $F+1$. The odd total on that level in \eqref{bit} forces the two corrections there to agree. This also covers a missing term. Hence when there are two choices for $X$, the values of $L$ differ, as $M_{F+1}(C)$ is odd.
+
+It follows that each branch admits $s_C\in\Fp$ for which
+\begin{equation}\label{aff}
+                              Q+s_C L
+\end{equation}
+is constant over all tests of length at least three. Use $s_C=0$ if the two $Q$ values agree and $s_C=1$ otherwise. With only one $X$, either slope works. Changes to $M_{F-1}(C)$ or $M_F(C)$ translate the two points by a common vector. In particular the carry in $Q$ from adding one at $F$ is uniform, since $M_{F+2}(X)$ has fixed parity and $M_{F+4}(Y)$ is even.
+
+Choose two branches $A,B$ with a common slope $s$, taking $B$ with at least two slots at $F$. For $F=2$, if a unary branch is present, prefer the two branches with two children when their slopes agree. Otherwise pair the unary branch with the slope-one branch.
+\begin{itemize}
+\item For $s=0$ choose the common bit $p$ so that $B$ may add either zero or two marks at $F$. Match $p$ on $A$ with at most one added mark. Switching $B$ by two flips $Q$ and separates the constants in \eqref{aff}.
+\item For $s=1$ match $p$ and use the parity of $M_{F-1}$ on one side to separate the constants. We can choose either common $p$.
+\end{itemize}
+The possible changes when a branch has two slots at $F$ can be read directly from \eqref{line}.
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Added marks & Change of $p$ & Change of $L$ & Change of $Q$\\
+\midrule
+One at $F-1$ & 0 & 1 & 0\\
+Two at $F$ & 0 & 0 & 1\\
+One at $F$ & 1 & 0 & Previous $p$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Give the remaining branch the opposite bit. This settles all $t\ge3$. At $t=2$ only $A,B$ still need comparison.
+\newpage
+\subsection{The two short tests}
+When $F\ge4$, leave depth two of $A$ blank and mark both children of $B$. This distinguishes $t=2$ by distance zero without affecting \eqref{line}. The counts at depth two differ, so at most one bit at the third root is needed for $t=1$. The cost is at most four marks at $F$, one at $F-1$, two at depth two and one root bit, totalling $8\le r+2$.
+
+\run{The case $F=3$}
+Use zero marks at depth two of $A$ and two or one at depth two of $B$ according to the parity needed in \eqref{aff}. With two, the same reasoning applies. With one, defer the choice of which child is marked. At $t=2$, equality requires equality of $M_2(C)+M_4(X)$. Since $M_4(C)$ is odd, the potential matches form a partial matching between the two sets of children.
+
+If $A$ has only one child, some child of $B$ is unmatched. If both have two children, set the root bit of $A$ to zero and choose the bit of $B$ to exclude a full matching. Indeed summing \eqref{path} for $j=1$ over a full matching would give
+\[
+                   2M_1(A)+M_3(A)=2M_1(B)+M_3(B).
+\]
+At most one value of the root bit of $B$ allows this equality. Leave an unmatched child of $B$ blank and mark the other. Every remaining potential match fails at distance zero. Neither this orientation nor the root choice changes \eqref{line}. The two depth-two counts differ. The cost including a possible third root bit is at most $4+2+1=7\le r+2$.
+
+\run{The case $F=2$}
+First suppose some $M_6(Y)$ is nonzero modulo four. It must be two modulo four. Then $f_Y=4$ and $f_X=3$. Since $4\mid M_6(X)$, both children of $X$ have threshold four. They supply two free positions at depth three just before $C$ closes that level. The sibling of $X$ reaches the final layer, for otherwise \eqref{skip} would prevent closure. It either has threshold two, contributing one fixed mark at depth three, or has threshold three and offers at least one slot there.
+
+Consequently we can switch the odd count at depth three between one and three. With three marks put two under $X$ and one under its sibling. Both choices separate the child roots. Parity in \eqref{bit} is unchanged at the closure, while $K_C$ in \eqref{K} changes by two. Join the other two branches, which both have threshold two. Their profiles beyond their roots differ. A possible further root bit of $C$ gives cost at most $2+3+1\le r+2$.
+
+We may now assume every $M_6(Y)$ is a multiple of four. In particular the value of $Q$ in \eqref{line} also works for $t=2$ with the same $X$.
+
+If $A,B$ each have two children and equal corrections, use counts zero and two at depth two for $s=1$, separating \eqref{aff} by the root bits. For $s=0$ use zero on $A$ and zero or two on $B$ so that $Q$ separates every $t\ge2$. If both counts are zero, switching both to two also works. Choose the common count different from that of the third branch, and use opposite root bits on $A,B$.
+\newpage
+\run{Different corrections when $F=2$}
+Use one mark at depth two on one side and zero or two on the other to match $p$. Use the even count to separate \eqref{aff} if $s=0$, or the root bits if $s=1$. The $j=1$ tests at $t=2$ form a partial matching because $M_3$ is odd. A full matching would imply, by summing the $j=2$ tests,
+\[
+               2M_2(A)+M_4(A)=2M_2(B)+M_4(B).
+\]
+This is impossible since $M_4(A)\equiv M_4(B)\pmod4$ and the two $M_2$ have opposite parity. Orient the single mark so that a matched pair, if present, differs at distance zero.
+
+If one of the two branches is unary, our choice of pair gives $s=1$. Use zero marks on the unary side at depth two and one or two on the other to match $p$. Separate \eqref{aff} by the root bits and orient a single mark as above. The matching has at most one edge.
+
+Whenever the depth-two counts differ, the third root bit can settle $t=1$. If the first two counts sum to at most three, the third needs at most one mark to set its bit $p$ and at most two root marks are needed overall. If both counts are two, use that option only when the third count is zero, so one root mark suffices. This costs at most $6\le r+2$. Lemma~\ref{three} is proved.\hfill$\square$
+
+\section{Proof of Theorem A}
+A path needs only one endpoint, with the empty set allowed for a singleton. Exclude paths from now on. The impossible cases were proved in Section~1.
+
+\run{Odd diameter $2r+1$}
+Each half is binary. A non-chain half of order $N_i$ needs at most $N_i-r-1$ marks by Lemma~\ref{binary}. For a chain take its far endpoint. At most one half is a chain. The centre adjustment of Section~4 gives a total of at most $n-2r$, as required.
+
+\run{Even diameter $2r$}
+The only non-path at $r=1$ is $S_1$. Take $r\ge2$. Apply Lemma~\ref{binary} to each branch. At least two branches reach depth $r$. Any branch not reaching it has final count zero.
+\begin{enumerate}
+\item If at least two non-chains reach $r$, their final counts are positive. For a tied pair use at most two extra marks as in Section~5. For a triple tie use Lemma~\ref{three}. Different final counts separate all other pairs by \eqref{path}.
+\item If just one such non-chain reaches $r$, mark the tip of one chain reaching $r$. If their two outer counts agree, also mark the tip's parent. Any remaining branch has final count zero.
+\item If all branches reaching $r$ are chains, mark two tips and one of their parents. The final two counts are $(1,0)$ and $(1,1)$. A third branch exists since the tree is not a path. Its root is free and its final count is zero.
+\end{enumerate}
+In the first two cases, two branches of size $N_i$ each spend at most $N_i-r$ by default. There is room for two additions, or $r+2$ for three non-chains of full height. In the third case the free root in the third branch pays for the third mark. Depth recovery completes the proof. For sharpness take arm lengths $1,1,h$ with $h\ge2$ as in \cite{H}. One mark misses a pair of neighbours of the fork, and two marks have identical records at the marks themselves. The bound is three.\hfill$\square$
+
+\newpage
+\section{A sufficient test for higher degrees}
+We can allow vertices of arbitrarily high degree away from the paths carrying the deepest marks. Some high degrees on those paths are also possible. We now assume an initial resolving set $W_0$ exists. Use the centre convention of Section~4. In a rooted piece call a child \emph{active} if its subtree reaches the final depth $r$ of that piece.
+
+\begin{result}\label{testhigh}
+A tree of finite multiset dimension satisfies \eqref{target} if it passes the following test. In the odd case test each half. In the even case test all active children of the centre and apply the grouping rule there, without stopping at the centre itself. Paths are accepted separately.
+\begin{enumerate}
+\item Stop when the entire current subtree is binary. Give it weight equal to the number of deepest marks in the default construction, using the far endpoint alone on a chain.
+\item Otherwise test all active children recursively. Group them by weight. Singletons are allowed. A group of size two or three is allowed if every subtree in it is binary and is not a chain. Exclude a group of three perfect branches. Reject other groups. On success return the sum of the weights.
+\end{enumerate}
+\end{result}
+
+\begin{proof}
+Keep $W_0$ in the union of the inactive child subtrees of each processed vertex. External marks contribute equally to every equal-depth comparison inside this union. If all the inactive child roots are marked, erase all of those root marks. For every vertex in the union at distance $t$ from the parent, they contribute one distance $t-1$ and all remaining distances $t+1$. Removing this common multiset preserves separation. Thus every nonempty such union admits at least one blank.
+
+Different active weights distinguish the corresponding branches by \eqref{path}. So do positive weights versus the zero weight of the inactive union. For tied groups use the two-branch construction or Lemma~\ref{three}, with the current vertex as depth zero. Each comparison within a group is independent of marks in the other groups. The weights are preserved.
+
+For a processed subtree of height $h$ we claim at least $h$ vertices are blank, or at least $h+1$ for a non-chain. Its root is blank when $h\ge1$. This holds at a stopping point by Lemma~\ref{binary}. At a recursive step a singleton group contributes at least $h-1$ blanks. A pair contributes at least $2h-2$ and a triple at least $3h-(h+2)=2h-2$. If two or more children are active at a passing recursive step, then $h\ge2$. Thus their union contributes at least $2h-2\ge h$ blanks, plus the parent itself. With just one active child, either that child is a non-chain or some inactive child exists. In both cases there is the extra blank required.
+
+For odd diameter combine the halves as in Theorem~\ref{main}, including the parity adjustment. For even diameter at least two active children contribute at least $2r-2$ blanks. Counting the centre gives $2r-1$, exactly the required saving.
+\end{proof}
+
+\run{Limit of the test}
+Failure of the grouping rule does not imply impossibility. For example, four equal positive weights may still be distinguishable. The next two results give exact answers with arbitrarily many such ties.
+\newpage
+\section{Perfect binary ends}
+Attach the root of a perfect binary tree of height $h\ge1$ to the far end of a path by identifying the two vertices. Call the tree an \emph{end tree}. The root belongs to the path. By Section~1 exactly $2^h-1$ marks are forced strictly below that root, one in each sibling pair. Any such choice separates levels inside the end tree. Indeed at the first fork where the test paths diverge, use \eqref{path} with $j$ the depth of the two child roots. The bits at the roots differ and all later summands refer to strictly deeper layers with equal counts.
+
+\begin{lemma}\label{tail}
+Compare two vertices at the same relative depth $\ell$ in two end trees, counting only the marks strictly below the respective roots. For arbitrary choices satisfying the sibling rule, the records agree at every distance greater than $\ell+1$.
+\end{lemma}
+\begin{proof}
+Identify the trees by a rooted isomorphism matching the two vertices. A sibling pair off the path to the matched vertex is equidistant from it. At relative depth $1\le j\le\ell$, the pair meeting this path contributes either $\ell-j$ or $\ell-j+2$. Neither exceeds $\ell+1$.
+\end{proof}
+
+\subsection{One centre with equal arms}
+From a centre grow $k\ge2$ internally disjoint paths of length $L\ge1$, each with an end tree of height $h$. The $L$ vertices after the centre, including the end root, form an arm. Let $H_L(k)$ denote the smallest total Hamming weight of $k$ distinct binary words of length $L$.
+\begin{result}\label{star}
+For this tree, $\md(T)=\infty$ when $k>2^L$. Otherwise
+\begin{equation}\label{starvalue}
+                   \md(T)=k(2^h-1)+H_L(k).
+\end{equation}
+\end{result}
+\begin{proof}
+Two arms with the same word of mark bits give the same record at their first vertices by \eqref{path}, since the end counts are forced. This proves necessity and the lower bound.
+
+Take any distinct words. For two vertices at depth $d$ in different directions, let $s$ be the last position at which the words differ. At distance $d+s$ there is a difference from the mark on the opposite arm. Positions greater than $s$ have identical bits, and an own-arm position $j\le s$ gives $\abs{d-j}<d+s$. The end-tree contributions cancel for vertices on the arms. Further down, by Lemma~\ref{tail} any difference is confined to distances at most $d-L+1$. The difference at $d+s$ survives. Inside one end tree use the sibling rule, and recover depth by opposite deepest marks. Taking the lightest words proves \eqref{starvalue}.
+\end{proof}
+If $q$ is least with $\sum_{j=0}^q\binom Lj\ge k$, then
+\[
+ H_L(k)=\sum_{j<q}j\binom Lj+q\left(k-\sum_{j<q}\binom Lj\right).
+\]
+For $k\ge4$ the lightest words have average weight at most $L/2$, giving $H_L(k)\le(k-2)L$. For $k=2,3$ the finite case gives $k-1$. Substituting $n=1+k(L+2^{h+1}-2)$ and $D=2(L+h)$ proves \eqref{target}, since $2^h-1\ge h$.
+
+\run{Example}
+With $k=8$, $L=3$ and $h=2$, all eight words occur. Their total weight is $0+3+6+3=12$. Together with the $24$ forced marks this gives dimension $36$ on $73$ vertices.
+\newpage
+\section{Irregular upper trees}
+Let $U$ be a rooted tree with all leaves at depth $a$. For $a>0$ require at least two children of the root, but allow unary vertices elsewhere. Each leaf $v$ of $U$ supports $k_v\ge2$ arms of length $L$, each with a perfect binary end tree of height $h\ge1$. For $a=0$ the root is the sole support. Write $P$ for the number of supports, $A=\sum_v k_v$ for the number of arms and $K$ for the maximum of the $k_v$ and all numbers of children in $U$.
+
+\begin{result}\label{many}
+Suppose $1,\ldots,L-2a$ contain $K+1$ distinct positions $s_0,\ldots,s_K$ such that no pair differs in absolute value by $2,4,\ldots,2a$. Then
+\begin{equation}\label{value}
+                        \md(T)=A\,2^h-P .
+\end{equation}
+For example, take $s_i=1+(i\bmod2)+2(a+1)\lfloor i/2\rfloor$ and $L\ge 2a+s_K$.
+\end{result}
+\noindent
+In this example different parities of $i$ give opposite parities of $s_i$. Equal parities give gaps of at least $2a+2$. The length requirement is independent of $h$.
+
+\subsection{Assigning positions}
+At each support at most one arm can be blank. Otherwise its first vertex would collide with the first vertex of another blank arm. Adding this requirement to the forced end marks gives the lower bound $A(2^h-1)+A-P$.
+
+Leave one arm blank at each support. Assign distinct labels to its other arms. An arm of label $i$ receives just one mark, at distance $s_i$ from the support. In the end trees use the sibling rule. No other marks are used.
+
+For each vertex of $U$ form the vector of counts of labelled arms below it, one coordinate for each of the $K+1$ labels. We can choose the labels so that siblings have different vectors and every vector is nonconstant. A support has a zero--one vector with $k_v-1$ ones. At an internal vertex, permute labels throughout each child subtree. This preserves all distinctions within it. A nonconstant vector has at least $K+1$ permutations, since its sorted entries have $K+1$ distinct cyclic shifts. Indeed there is exactly one cyclic drop from largest to smallest. Choose unused vectors successively. Even at the last child there are at least two choices. The coordinate sum of the parent is fixed, so at most one choice can make its vector constant.
+\begin{center}
+\begin{tikzpicture}[x=.9cm,y=.64cm]
+\foreach \x/\name/\v in {0/0/{0,1,1,0},4.6/1/{0,0,1,1},9.2/2/{1,0,0,1}}{
+\begin{scope}[shift={(\x,0)}]
+\foreach \b [count=\i from 0] in \v {
+\ifnum\b=1 \fill[sea!15] (\i,0) rectangle ++(1,1);\fi
+\draw[ink!40] (\i,0) rectangle ++(1,1);
+\node[text=ink] at (\i+.5,.5) {$\b$};
+}
+\end{scope}}
+\node[font=\small\sffamily,text=fade] at (6.6,-.62) {Parent vector \quad $(1,1,2,2)$};
+\end{tikzpicture}
+\end{center}
+\noindent{\small\textbf{Figure 2.} Three distinct choices when $K=3$. Each support has two labelled arms and one blank arm. The sum is nonconstant and can be permuted at the next step.}
+\newpage
+\subsection{Recovering the support from unlabelled distances}
+Opposite deepest marks recover the depth $d$ of a test vertex. Suppose two vertices of depth $d$ have the same record. Within one arm and its end tree, equal-depth vertices are already separated. We show that two different directions cannot give equality either.
+
+An additional mark with label $i$ whose last common ancestor with the test vertex is at depth $b\le a$ contributes at distance
+\begin{equation}\label{bands}
+                       d+a+s_i-2b,\qquad 0\le b\le a .
+\end{equation}
+When $d>a$, we exclude the mark on the test vertex's own arm from this calculation. The positions in \eqref{bands} are distinct for different pairs $(i,b)$ by the separation of the $s_i$.
+
+End marks with a last common ancestor at depth at most $a$ occur at distances at least $d-a+L+1$, beyond the largest value in \eqref{bands}. On an arm the contribution from its own end tree depends only on $d$. Within an end tree, Lemma~\ref{tail} bounds any difference from its own end marks by distance $d-a-L+1$, below the least value in \eqref{bands}.
+
+\run{Removing the own-arm term}
+The own-arm mark might fall in a position assigned to a different label. Process labels in decreasing order of $s_i$. If $d>a$, write $x=d-a$. A mark at an own-arm position $j\le s_i$ is at distance
+\[
+                            \abs{x-j}<x+s_i ,
+\]
+strictly below every entry of the current label in \eqref{bands}. Own-arm marks at larger positions have already been matched, by induction, and may be removed from both records. Thus all counts in \eqref{bands} at the current label coincide. Subtracting their sum from the total number of marks of label $i$ gives the own-arm indicator, which must also agree. This completes the descending induction. For $d\le a$ all the additional marks already belong to \eqref{bands}.
+
+If the paths to the test vertices diverge at depth $b<a$, subtract the counts for ancestor depths at most $b$ from each label total. The remaining vector is that of the child through which the path continues. Equality contradicts the different sibling vectors. At divergence depth $a$ the two own arms would have the same label or would both be blank at a single support, again impossible. This proves \eqref{value}.
+
+Finally $n=\abs{V(U)}+A(L+2^{h+1}-2)$ and $D=2(a+L+h)$. Since $\abs{V(U)}\ge2a+1$, $A\ge2$, $P\ge1$ and $2^h-1\ge h$, we obtain
+\[
+ n-\md(T)=\abs{V(U)}+A(L+2^h-2)+P\ \ge\ D-1 .
+\]
+This proves Theorem~\ref{many} and the diameter bound.\hfill$\square$
+
+\run{Example}
+Take a perfect $4$-ary tree of height two as $U$, with four arms per support, $L=17$ and $h=2$. There are $64$ arms at $16$ supports. The order is $1\,493$ and the diameter is $42$. The $192$ marks below the end roots and $48$ on the arms attain the lower bound $240$.
+
+\newpage
+\section{Verification and scope}
+\noindent
+\href{\repo}{\textbf{Companion repository}\quad github.com/qtyan0721/Multiset-Dimension-of-Trees}
+
+The arguments above do not assume any finite search result. The following checks test the construction and its boundary cases. Source files, inputs and logs are in the \texttt{checks} directory.
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Test & Cases\\
+\midrule
+Rooted binary trees up to 18 vertices & $228\,320$\\
+Completions of all free positions through 9 vertices & $21\,738$\\
+Unrooted subcubic trees up to 20 vertices & $96\,840$\\
+Constructed resolving sets in the preceding row & $96\,838$\\
+Excluded shapes in that row, $S_1$ and $S_2$ & $2$\\
+Further trials including repeated and random inputs & $3\,996$\\
+Small instances of Theorem~\ref{star} with independent minimum search & $13$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\run{Enumeration}
+We enumerate unlabelled rooted shapes as unordered child multisets. We generate unrooted shapes by a central edge with equal-height halves, or by a central vertex with the maximum branch height attained at least twice. A separate generating series calculation checks each order. Breadth-first distances from all selected marks test the final records. In the minimum search, a separate implementation uses all-pairs distances and visits subsets by increasing size.
+
+\run{Two checks prompted by the proof}
+On a 103-vertex input an earlier version of the binary rule filled a slot on the smaller side of a gap of one. It made both root profiles identical. The corrected rule in Section~3.2 gives a resolving set of size 36 on this input. Section~5.2 also treats the overlap $F-2=2$ explicitly. The two parity choices are exercised on trees of orders 19 and 23 in \texttt{coincident.py}.
+
+\run{Lean}
+The file \texttt{TreeBinary.lean} compiles with Lean 4.33.1 and \texttt{Std}. Its 23 results include the local marking choice, the coincident-layer choice, the forced profiles on perfect trees under the sibling test, and the spacing of the positions in Theorem~\ref{many}. The axiom audit uses at most \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The translation from graph distances to \eqref{path} and the full construction remain paper proofs.
+
+\run{Attribution and limitations}
+OpenAI Codex assisted with the arguments, programs, checks and writing. This preprint has not been independently refereed. The main unresolved obstacle to extending the argument is that an even total over three children no longer fixes a common parity. Theorem~\ref{testhigh} and the two exact families cover only particular higher-degree configurations.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{SSV} R. Simanjuntak, P. Siagian and T. Vetrik.
+\emph{The multiset dimension of graphs}. \href{https://arxiv.org/abs/1711.00225}{arXiv:1711.00225} (2017).
+\bibitem{H} Y. Hafidh, R. Kurniawan, S. Saputro, R. Simanjuntak, S. Tanujaya and S. Uttunggadewa.
+\emph{Multiset dimensions of trees}. \href{https://arxiv.org/abs/1908.05879}{arXiv:1908.05879} (2019), Conjecture 2.
+\bibitem{notes} Left to Solve, \href{https://lefttosolve.com/p/arxiv-1908.05879}{problem arxiv-1908.05879},
+\href{https://lefttosolve.com/api/desk/board?problem=arxiv-1908.05879}{research notes} (2026).
+See bug2k4 (2518401, 2519161), mariebks (2594900, 2595667), BeiningWu (2901595) and Cameron-Lyons (2932798).
+\end{thebibliography}
+\endgroup
+\end{document}
